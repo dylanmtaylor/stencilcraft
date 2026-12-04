@@ -99,6 +99,11 @@ Completed items should be marked here only when behavior is usable end-to-end.
 
 ## Progress log
 
+- 2026-12-04 — G-code is local again: the Grbl writer and reply parsers moved from
+  `craft-gcode` into `crates/gcode` (`writer`, `grbl`) next to the preview parser and the
+  per-operation export policy, so the dialect can be validated and developed in one crate.
+  `crates/machine` now encodes G-code through `stencilcraft-gcode`; the external
+  `craft-gcode` dependency and its out-of-repo patch are gone.
 - 2026-12-03 — Production operations: G-code export emits each operation's own power, feed
   and pass count in document order through a two-axis dispatch registry. Under ADR 0003
   policy 2A, tools without a G-code driver (Score, Draw, Punch, PrintThenCut) are skipped

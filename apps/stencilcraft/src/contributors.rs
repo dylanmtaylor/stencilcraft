@@ -49,7 +49,7 @@ pub(crate) fn about(parent: &mut egui::Ui, open: &mut bool) {
         )])
         .show(parent, |ui, _| {
             ui.heading("StencilCraft");
-            ui.label(env!("CARGO_PKG_VERSION"));
+            ui.label(crate::build_flavor::VERSION);
             ui.heading(crate::i18n::t("Contributors"));
             show(ui, &crate::i18n::t("Contributor credits unavailable"));
         });
